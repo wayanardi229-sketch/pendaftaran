@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Pendaftaran</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Form Pendaftaran</h2>
+
+    <form onsubmit="return simpanData();">
+
+        <label>Nama</label>
+        <input type="text" id="nama">
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Nomor Telp</label>
+        <input type="text" id="telp">
+
+        <label>Jenis Kelamin</label>
+        <div class="radio">
+            <input type="radio" name="jk" value="Laki-laki"> Laki-laki
+            <input type="radio" name="jk" value="Perempuan"> Perempuan
+        </div>
+
+        <label>Umur</label>
+        <input type="number" id="umur">
+
+        <button type="submit">Simpan</button>
+    </form>
+
+    <div id="hasil" style="display:none;">
+        <h3>Pendaftaran Berhasil</h3>
+        <p>Nama: <span id="hNama"></span></p>
+        <p>Email: <span id="hEmail"></span></p>
+        <p>Telp: <span id="hTelp"></span></p>
+        <p>Jenis Kelamin: <span id="hJk"></span></p>
+        <p>Umur: <span id="hUmur"></span></p>
+    </div>
+</div>
+
+<script>
+function simpanData() {
+    var nama = document.getElementById("nama").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var telp = document.getElementById("telp").value.trim();
+    var umur = document.getElementById("umur").value.trim();
+
+    var jk = document.getElementsByName("jk");
+    var jkValue = "";
+
+    for (var i = 0; i < jk.length; i++) {
+        if (jk[i].checked) {
+            jkValue = jk[i].value;
+        }
+    }
+
+    if (nama === "" || email === "" || telp === "" || umur === "" || jkValue === "") {
+        alert("Lengkapi semua data!");
+        document.getElementById("hasil").style.display = "none";
+        return false;
+    }
+
+    document.getElementById("hNama").innerText = nama;
+    document.getElementById("hEmail").innerText = email;
+    document.getElementById("hTelp").innerText = telp;
+    document.getElementById("hJk").innerText = jkValue;
+    document.getElementById("hUmur").innerText = umur;
+
+    document.getElementById("hasil").style.display = "block";
+    return false;
+}
+</script>
+
+</body>
+</html>
